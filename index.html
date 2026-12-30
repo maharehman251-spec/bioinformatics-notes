@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DNA to RNA Translator | My Bioinformatics Notes</title>
+
+    <meta name="description"
+    content="Learn about DNA and RNA and use this free online DNA to RNA translator. An educational bioinformatics tool for students.">
+
+    <meta name="keywords"
+    content="DNA to RNA, DNA translator, RNA, bioinformatics, DNA sequence">
+
+    <meta name="author" content="Madiha">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>My Bioinformatics Notes</h1>
+
+    <p>
+        Learn, Explore and Understand Biology
+    </p>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#translator">DNA Translator</a>
+        <a href="#learning">Learn DNA and RNA</a>
+        <a href="about.html">About</a>
+        <a href="gc.html">GC Calculator</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="home">
+
+    <h2>Welcome to My Bioinformatics Website</h2>
+
+    <p>
+        My name is Madiha, and I am a Bioinformatics student.
+        This website is created for learning and understanding
+        biological information using computers.
+    </p>
+
+</section>
+
+<section>
+
+    <h2>Introduction to Bioinformatics</h2>
+
+    <p>
+        Bioinformatics is the use of computers to understand
+        biological information. In this project, we learn
+        how to convert DNA sequences into RNA sequences.
+    </p>
+
+    <h3>Three Things I Learned</h3>
+
+    <ul>
+        <li>DNA contains four bases: A, T, G and C.</li>
+        <li>RNA contains A, U, G and C.</li>
+        <li>In the coding strand, DNA can be converted
+        into RNA by replacing T with U.</li>
+    </ul>
+
+</section>
+
+<section id="learning">
+
+    <h2>Understanding DNA and RNA</h2>
+
+    <h3>What is DNA?</h3>
+
+    <p class="note">
+        DNA is the instruction book of a living cell.
+        It contains genetic information.
+    </p>
+
+    <h3>What is RNA?</h3>
+
+    <p>
+        RNA helps carry genetic information for
+        protein production.
+    </p>
+
+    <p>
+        DNA contains <strong>A, T, G and C</strong>.
+        RNA contains <strong>A, U, G and C</strong>.
+    </p>
+
+    <h3>The Four DNA Bases</h3>
+
+    <ul>
+        <li>Adenine (A)</li>
+        <li>Thymine (T)</li>
+        <li>Guanine (G)</li>
+        <li>Cytosine (C)</li>
+    </ul>
+
+    <h3>DNA Structure</h3>
+
+    <img src="dna-to-rna.jpg"
+         alt="Illustration of DNA structure"
+         width="300">
+
+    <h3>DNA to RNA Conversion</h3>
+
+    <ol>
+        <li>Enter a DNA sequence.</li>
+        <li>Check whether the sequence is valid.</li>
+        <li>Replace T with U.</li>
+        <li>Display the RNA sequence.</li>
+    </ol>
+
+</section>
+
+<section id="translator">
+
+    <h2>DNA to RNA Translator</h2>
+
+    <p>
+        Enter your DNA coding strand below to convert
+        it into an RNA sequence.
+    </p>
+
+    <label for="dna">DNA Sequence:</label>
+
+    <textarea id="dna"
+        rows="4"
+        placeholder="Example: ATGCGTAC"
+        aria-describedby="dna-help"></textarea>
+
+    <p id="dna-help">
+        Use only A, T, G and C.
+    </p>
+
+    <button type="button" onclick="translateDNA()">
+        Translate DNA
+    </button>
+
+    <button type="button" onclick="clearAll()">
+        Clear
+    </button>
+
+    <div id="result" aria-live="polite"></div>
+
+</section>
+
+<section>
+
+    <h2>Learn More</h2>
+
+    <p>
+        Explore these scientific resources:
+    </p>
+
+    <a href="https://www.ncbi.nlm.nih.gov/"
+       target="_blank" rel="noopener noreferrer">
+       NCBI
+    </a>
+
+    |
+
+    <a href="https://www.uniprot.org/"
+       target="_blank" rel="noopener noreferrer">
+       UniProt
+    </a>
+
+</section>
+
+<section>
+
+    <h2>Genetic Code Table</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Codon</th>
+            <th>Amino Acid</th>
+        </tr>
+
+        <tr>
+            <td>AUG</td>
+            <td>Methionine (Start)</td>
+        </tr>
+
+        <tr>
+            <td>UUU</td>
+            <td>Phenylalanine</td>
+        </tr>
+
+        <tr>
+            <td>GGU</td>
+            <td>Glycine</td>
+        </tr>
+
+        <tr>
+            <td>GCU</td>
+            <td>Alanine</td>
+        </tr>
+
+        <tr>
+            <td>UAA</td>
+            <td>Stop</td>
+        </tr>
+
+    </table>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>
+        My Bioinformatics Learning Project |
+        Created for educational purposes.
+    </p>
+
+</footer>
+
+<script>
+
+function translateDNA() {
+
+    let dna = document.getElementById("dna").value;
+
+    dna = dna.toUpperCase().trim();
+
+    const result = document.getElementById("result");
+
+    if (dna === "") {
+        result.textContent = "Please enter a DNA sequence.";
+        return;
+    }
+
+    if (!/^[ATGC]+$/.test(dna)) {
+        result.textContent =
+        "Invalid DNA sequence. Use only A, T, G and C.";
+        return;
+    }
+
+    let rna = dna.replace(/T/g, "U");
+
+    result.textContent =
+        "RNA Sequence: " + rna +
+        " | Sequence Length: " + dna.length;
+
+}
+
+function clearAll() {
+
+    document.getElementById("dna").value = "";
+
+    document.getElementById("result").textContent = "";
+
+}
+
+</script>
+
+</body>
+</html>

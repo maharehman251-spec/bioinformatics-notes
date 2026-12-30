@@ -1,0 +1,198 @@
+
+/* General Website Style */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f4;
+    color: #333333;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Header */
+
+header {
+    background-color: #245b45;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+/* Navigation */
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: #245b45;
+}
+
+h2 {
+    border-bottom: 2px solid #d7e8dc;
+    padding-bottom: 8px;
+}
+
+/* Paragraphs and Lists */
+
+p {
+    line-height: 1.7;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.note {
+    color: #245b45;
+    font-style: italic;
+    background-color: #edf6ef;
+    padding: 12px;
+    border-left: 4px solid #245b45;
+}
+
+/* Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Translator */
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #b8cdbd;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+button {
+    background-color: #245b45;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #173d2e;
+}
+
+/* Result */
+
+#result {
+    margin-top: 15px;
+    padding: 12px;
+    font-weight: bold;
+    color: #245b45;
+    overflow-wrap: anywhere;
+}
+
+/* Links */
+
+a {
+    color: #246b4b;
+}
+
+nav a {
+    color: white;
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #d5dfd7;
+}
+
+th {
+    background-color: #245b45;
+    color: white;
+}
+
+/* Footer */
+
+footer {
+    background-color: #245b45;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+/* Mobile Friendly Design */
+
+@media (max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+}

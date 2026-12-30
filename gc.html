@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GC Content Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>GC Content Calculator</h1>
+
+    <p>Enter your DNA sequence:</p>
+
+    <textarea id="seq" rows="4" cols="40"
+        placeholder="Example: ATGC"></textarea>
+
+    <br><br>
+
+    <button onclick="calculateGC()">Calculate GC Content</button>
+    <button onclick="reverseComplement()">Reverse Complement</button>
+    <button onclick="clearAll()">Clear</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateGC() {
+            let dna = document.getElementById("seq").value.toUpperCase().trim();
+
+            if (dna === "") {
+                document.getElementById("result").innerHTML =
+                    "Please enter a DNA sequence.";
+                return;
+            }
+
+            if (!/^[ATGC]+$/.test(dna)) {
+                document.getElementById("result").innerHTML =
+                    "Invalid DNA sequence. Use only A, T, G and C.";
+                return;
+            }
+
+            let gc = (dna.match(/[GC]/g) || []).length;
+            let percentage = (gc / dna.length) * 100;
+
+            document.getElementById("result").innerHTML =
+                "Sequence Length: " + dna.length +
+                "<br>GC Content: " + percentage.toFixed(2) + "%";
+        }
+
+        function reverseComplement() {
+            let dna = document.getElementById("seq").value.toUpperCase().trim();
+
+            if (dna === "" || !/^[ATGC]+$/.test(dna)) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid DNA sequence.";
+                return;
+            }
+
+            let complement = "";
+            for (let i = dna.length - 1; i >= 0; i--) {
+                let base = dna[i];
+
+                if (base === "A") complement += "T";
+                else if (base === "T") complement += "A";
+                else if (base === "G") complement += "C";
+                else if (base === "C") complement += "G";
+            }
+
+            document.getElementById("result").innerHTML =
+                "Reverse Complement: " + complement;
+        }
+
+        function clearAll() {
+            document.getElementById("seq").value = "";
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>
